@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HV Developers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <nav class="nav" aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About us</a></li>
+        <li><a href="#catalog">Catalog</a></li>
+        <li><a href="#process">How we work</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contacts</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-content">
+      <p class="hero-sub">Residential and commercial developers</p>
+      <h1 class="hero-title">Spaces built to last, designed to be lived in.</h1>
+    </div>
+
+    <div class="cta-notch">
+      <a href="#contact" class="btn">Schedule a free consultation</a>
+    </div>
+  </header>
+
+  <section class="feature" id="about">
+    <p class="feature-tag">Discover new and upcoming projects across Mumbai, backed by professional service and complete paperwork.</p>
+    <p class="feature-text">HV Builders &amp; Developers is a Mumbai-based real estate company offering new and upcoming projects and property deals across Mumbai. We’re committed to professional service and complete, clear paperwork at every step.</p>
+  </section>
+
+  <section class="why" id="why-us">
+    <div class="why-head">
+      <div>
+        <p class="eyebrow">Why us</p>
+        <h2 class="why-title">Services we provide</h2>
+      </div>
+      <div class="arrows">
+        <button class="arrow" id="prev" aria-label="Previous">&larr;</button>
+        <button class="arrow" id="next" aria-label="Next">&rarr;</button>
+      </div>
+    </div>
+
+    <div class="carousel" id="carousel" tabindex="0" aria-label="Services">
+      <div class="track">
+        <article class="card">
+          <div class="card-img" style="--img: url('images/service-1.jpg')"></div>
+          <h3 class="card-title">Residential projects</h3>
+          <p class="card-text">Thoughtfully planned homes across Mumbai for every stage of life.</p>
+        </article>
+        <article class="card">
+          <div class="card-img" style="--img: url('images/service-2.jpg')"></div>
+          <h3 class="card-title">Commercial properties</h3>
+          <p class="card-text">Offices and retail spaces in well-connected locations.</p>
+        </article>
+        <article class="card">
+          <div class="card-img" style="--img: url('images/service-3.jpg')"></div>
+          <h3 class="card-title">Property sales and bookings</h3>
+          <p class="card-text">A clear, guided process from first enquiry to booking.</p>
+        </article>
+        <article class="card">
+          <div class="card-img" style="--img: url('images/service-4.jpg')"></div>
+          <h3 class="card-title">Upcoming project updates</h3>
+          <p class="card-text">Be the first to know about new launches and progress.</p>
+        </article>
+        <article class="card">
+          <div class="card-img" style="--img: url('images/service-5.jpg')"></div>
+          <h3 class="card-title">Site visits</h3>
+          <p class="card-text">Walk through projects in person with our team.</p>
+        </article>
+        <article class="card">
+          <div class="card-img" style="--img: url('images/service-6.jpg')"></div>
+          <h3 class="card-title">Documentation support</h3>
+          <p class="card-text">Complete, clear paperwork at every step.</p>
+        </article>
+        <article class="card">
+          <div class="card-img" style="--img: url('images/service-7.jpg')"></div>
+          <h3 class="card-title">Home loan assistance</h3>
+          <p class="card-text">Guidance on understanding and applying for home finance.</p>
+        </article>
+        <article class="card">
+          <div class="card-img" style="--img: url('images/service-8.jpg')"></div>
+          <h3 class="card-title">Construction and development</h3>
+          <p class="card-text">Quality building, from foundation to handover.</p>
+        </article>
+        <article class="card">
+          <div class="card-img" style="--img: url('images/service-9.jpg')"></div>
+          <h3 class="card-title">Redevelopment</h3>
+          <p class="card-text">Renewing existing properties with transparent planning.</p>
+        </article>
+        <article class="card">
+          <div class="card-img" style="--img: url('images/service-10.jpg')"></div>
+          <h3 class="card-title">After-sales support</h3>
+          <p class="card-text">We stay available even after you receive your keys.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="progress" aria-hidden="true"><span class="progress-thumb" id="thumb"></span></div>
+  </section>
+
+  <script>
+    // Mobile menu
+    const toggle = document.querySelector('.nav-toggle');
+    const links = document.querySelector('.nav-links');
+    function setMenu(open) {
+      links.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open);
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+    links.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+    // Draw the hero image outline as one smooth path:
+    // rounded corners + a curved cut-out at bottom-left for the CTA.
+    const hero  = document.querySelector('.hero');
+    const bg    = document.querySelector('.hero-bg');
+    const notch = document.querySelector('.cta-notch');
+
+    function shapeHero() {
+      const W  = hero.clientWidth,  H  = hero.clientHeight;
+      const nw = notch.offsetWidth, nh = notch.offsetHeight;
+      const R  = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--radius'));
+      const r  = parseFloat(getComputedStyle(notch).getPropertyValue('--r'));
+      const f  = n => n.toFixed(2);
+
+      const d = `M ${R} 0
+        H ${f(W - R)} A ${R} ${R} 0 0 1 ${W} ${R}
+        V ${f(H - R)} A ${R} ${R} 0 0 1 ${f(W - R)} ${H}
+        H ${f(nw + r)} A ${r} ${r} 0 0 1 ${nw} ${f(H - r)}
+        V ${f(H - nh + r)} A ${r} ${r} 0 0 0 ${f(nw - r)} ${f(H - nh)}
+        H ${r} A ${r} ${r} 0 0 1 0 ${f(H - nh - r)}
+        V ${R} A ${R} ${R} 0 0 1 ${R} 0 Z`.replace(/\s+/g, ' ');
+      bg.style.clipPath = `path('${d}')`;
+    }
+
+    shapeHero();
+    new ResizeObserver(shapeHero).observe(hero);
+    new ResizeObserver(shapeHero).observe(notch);
+    if (document.fonts) document.fonts.ready.then(shapeHero);
+    // Services carousel: arrows scroll one card at a time
+    const car  = document.getElementById('carousel');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    const step = () => {
+      const c = car.querySelector('.card');
+      return c.offsetWidth + parseFloat(getComputedStyle(car.querySelector('.track')).columnGap);
+    };
+    const thumb = document.getElementById('thumb');
+    function updateArrows() {
+      prev.disabled = car.scrollLeft < 4;
+      next.disabled = car.scrollLeft + car.clientWidth >= car.scrollWidth - 4;
+
+      // progress line: thumb width = share of cards visible, position = how far along
+      const max  = car.scrollWidth - car.clientWidth;
+      const size = Math.min(1, car.clientWidth / car.scrollWidth);
+      const pos  = max > 0 ? car.scrollLeft / max : 0;
+      thumb.style.width = (size * 100) + '%';
+      thumb.style.left  = (pos * (1 - size) * 100) + '%';
+    }
+    prev.addEventListener('click', () => car.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => car.scrollBy({ left:  step(), behavior: 'smooth' }));
+    car.addEventListener('scroll', updateArrows, { passive: true });
+    window.addEventListener('resize', updateArrows);
+    updateArrows();
+  </script>
+</body>
+</html>
