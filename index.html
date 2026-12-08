@@ -36,10 +36,6 @@
       <p class="hero-sub">Residential and commercial developers</p>
       <h1 class="hero-title">Spaces built to last, designed to be lived in.</h1>
     </div>
-
-    <div class="cta-notch">
-      <a href="#contact" class="btn">Schedule a free consultation</a>
-    </div>
   </section>
 
   <section class="feature" id="about">
@@ -130,33 +126,6 @@
     links.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-    // Draw the hero image outline as one smooth path:
-    // rounded corners + a curved cut-out at bottom-left for the CTA.
-    const hero  = document.querySelector('.hero');
-    const bg    = document.querySelector('.hero-bg');
-    const notch = document.querySelector('.cta-notch');
-
-    function shapeHero() {
-      const W  = hero.clientWidth,  H  = hero.clientHeight;
-      const nw = notch.offsetWidth, nh = notch.offsetHeight;
-      const R  = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--radius'));
-      const r  = parseFloat(getComputedStyle(notch).getPropertyValue('--r'));
-      const f  = n => n.toFixed(2);
-
-      const d = `M ${R} 0
-        H ${f(W - R)} A ${R} ${R} 0 0 1 ${W} ${R}
-        V ${f(H - R)} A ${R} ${R} 0 0 1 ${f(W - R)} ${H}
-        H ${f(nw + r)} A ${r} ${r} 0 0 1 ${nw} ${f(H - r)}
-        V ${f(H - nh + r)} A ${r} ${r} 0 0 0 ${f(nw - r)} ${f(H - nh)}
-        H ${r} A ${r} ${r} 0 0 1 0 ${f(H - nh - r)}
-        V ${R} A ${R} ${R} 0 0 1 ${R} 0 Z`.replace(/\s+/g, ' ');
-      bg.style.clipPath = `path('${d}')`;
-    }
-
-    shapeHero();
-    new ResizeObserver(shapeHero).observe(hero);
-    new ResizeObserver(shapeHero).observe(notch);
-    if (document.fonts) document.fonts.ready.then(shapeHero);
     // Services carousel: arrows scroll one card at a time
     const car  = document.getElementById('carousel');
     const prev = document.getElementById('prev');

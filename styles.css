@@ -36,16 +36,16 @@ ul { list-style: none; margin: 0; padding: 0; }
   margin: 0 var(--gutter) var(--gutter);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;          /* text sits bottom-left, above the CTA cut-out */
+  justify-content: flex-end;          /* text sits bottom-left */
   color: var(--white);
 }
 
-/* Image layer. Its outline is one clean path, so every curve is smooth. */
+/* Image layer: full-size photo with curved corners. */
 .hero-bg {
   position: absolute;
   inset: 0;
   z-index: 0;
-  /* Shape (rounded corners + notch) is drawn by clip-path, set in index.html. */
+  border-radius: var(--radius);
   /* Hero photo: images/hero sec.jpg. The grey gradient is a fallback if it's missing. */
   background:
     linear-gradient(to top, rgba(0,0,0,.72) 0%, rgba(0,0,0,.25) 45%, rgba(0,0,0,.35) 100%),
@@ -136,7 +136,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .hero-content {
   position: relative;
   z-index: 1;
-  padding: 0 44px 36px;
+  padding: 0 44px 48px;
   max-width: 820px;
   text-align: left;
 }
@@ -154,18 +154,6 @@ ul { list-style: none; margin: 0; padding: 0; }
   font-weight: 600;
   line-height: 1.04;
   letter-spacing: -0.035em;
-}
-
-/* ---------- CTA cut-out ----------
-   The image is clipped around this box, so the page's white shows through.
-   The box grows with the button text. --r is the curve radius. */
-.cta-notch {
-  --r: 30px;
-  position: relative;
-  z-index: 2;
-  align-self: flex-start;
-  max-width: 100%;
-  padding: 20px 22px 0 0;          /* no left/bottom padding: button sits flush with the image edges */
 }
 
 /* ---------- CTA ---------- */
@@ -186,7 +174,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 .btn--sm { padding: 11px 22px; font-size: 0.9rem; white-space: nowrap; }
 
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-.cta-notch :focus-visible { outline-color: var(--charcoal); }
 
 /* ---------- Hamburger menu: phones and small tablets ---------- */
 @media (max-width: 900px) {
@@ -227,8 +214,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   .hero { height: 62vh; height: 62svh; min-height: 440px; }   /* shorter hero on phones so the next section peeks in */
   .nav { padding: 0 calc(var(--gutter) + 24px); }
   .nav-menu { padding-inline: 24px; }
-  .hero-content { padding: 0 24px 28px; }
-  .cta-notch { --r: 24px; padding: 16px 16px 0 0; }
+  .hero-content { padding: 0 24px 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
