@@ -1,8 +1,14 @@
 :root {
-  --white: #ffffff;
-  --black: #0a0a0a;
-  --cta: #2e2e2e;          /* dark grey for buttons */
-  --cta-hover: #3d3d3d;
+  /* Palette */
+  --white: #ffffff;        /* primary: main background (~70%) */
+  --beige: #ede9e1;        /* secondary: alternate sections (~20%) */
+  --gold: #b8862d;         /* CTA: buttons and key highlights */
+  --gold-hover: #a07424;
+  --charcoal: #252525;     /* essence: headings, text, footer (~10%) */
+  --muted: rgba(37, 37, 37, .7);
+  --nav-h: 76px;           /* height of the navbar bar */
+  --cta: var(--gold);
+  --cta-hover: var(--gold-hover);
   --gutter: 14px;          /* space between hero image and screen edge */
   --radius: 36px;          /* curved edges of the hero */
 }
@@ -14,7 +20,7 @@ html, body { height: 100%; margin: 0; }
 body {
   font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   background: var(--white);
-  color: var(--black);
+  color: var(--charcoal);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -24,13 +30,13 @@ ul { list-style: none; margin: 0; padding: 0; }
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  height: calc(100vh - (var(--gutter) * 2));
-  height: calc(100svh - (var(--gutter) * 2));   /* svh: stays correct as phone browser bars show/hide */
-  min-height: 560px;
-  margin: var(--gutter);
+  height: calc(100vh - var(--nav-h) - var(--gutter));
+  height: calc(100svh - var(--nav-h) - var(--gutter));   /* svh: stays correct as phone browser bars show/hide */
+  min-height: 520px;
+  margin: 0 var(--gutter) var(--gutter);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;          /* text sits bottom-left, above the CTA cut-out */
   color: var(--white);
 }
 
@@ -40,30 +46,49 @@ ul { list-style: none; margin: 0; padding: 0; }
   inset: 0;
   z-index: 0;
   /* Shape (rounded corners + notch) is drawn by clip-path, set in index.html. */
-  /* Replace images/hero.jpg with your own photo. The gradient is a fallback. */
+  /* Hero photo: images/hero sec.jpg. The grey gradient is a fallback if it's missing. */
   background:
     linear-gradient(to top, rgba(0,0,0,.72) 0%, rgba(0,0,0,.25) 45%, rgba(0,0,0,.35) 100%),
-    url("images/hero\ sec.jpg") center / cover no-repeat,
-    linear-gradient(135deg, #3a3a3a, #111);
+    url("images/hero sec.jpg") center / cover no-repeat,
+    linear-gradient(135deg, #3d3b38, #252525);
 }
 
-/* ---------- Navbar: full width, no background, no border ---------- */
+/* ---------- Navbar: its own section on the primary (white) background ---------- */
+.site-header {
+  position: relative;
+  z-index: 20;
+  background: var(--white);
+}
+
 .nav {
   position: relative;
-  z-index: 1;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
+  column-gap: 24px;
   width: 100%;
-  padding: 28px 44px;
+  height: var(--nav-h);
+  padding: 0 calc(var(--gutter) + 44px);
   background: none;
   border: 0;
 }
 
+.logo {
+  justify-self: start;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.logo b { font-weight: 800; }
+
+/* On desktop the wrapper disappears so links and CTA sit in the nav grid */
+.nav-menu { display: contents; }
+
 .nav-links {
   display: flex;
-  justify-content: space-between;
-  width: 100%;
+  justify-self: center;
+  gap: clamp(24px, 3vw, 44px);
 }
 
 .nav-links a {
@@ -75,6 +100,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 .nav-links a:hover,
 .nav-links a:focus-visible { opacity: 1; }
+
+.nav-cta { justify-self: end; }
 
 .nav-toggle {
   display: none;
@@ -147,7 +174,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   text-align: center;
   padding: 15px 30px;
   background: var(--cta);
-  color: var(--white);
+  color: var(--charcoal);
   border: 0;
   border-radius: 999px;
   font-size: 0.95rem;
@@ -156,40 +183,52 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 .btn:hover { background: var(--cta-hover); }
+.btn--sm { padding: 11px 22px; font-size: 0.9rem; white-space: nowrap; }
 
-:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
-.cta-notch :focus-visible { outline-color: var(--black); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.cta-notch :focus-visible { outline-color: var(--charcoal); }
+
+/* ---------- Hamburger menu: phones and small tablets ---------- */
+@media (max-width: 900px) {
+  .nav { display: flex; justify-content: space-between; }
+  .nav-toggle { display: block; margin-left: auto; }
+
+  /* the menu drops down from the navbar as a white panel */
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: var(--gutter);                  /* line up with the hero edges */
+    right: var(--gutter);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 8px 44px 34px;
+    background: var(--white);
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: 0 28px 48px rgba(37, 37, 37, .16);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+  }
+  .nav-menu.open { opacity: 1; visibility: visible; transform: none; }
+
+  .nav-links { flex-direction: column; gap: 18px; justify-self: auto; }
+  .nav-links a { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.03em; opacity: 1; }
+  .nav-cta { margin-top: 30px; justify-self: auto; }
+}
 
 /* ---------- Mobile ---------- */
 @media (max-width: 760px) {
   :root { --gutter: 8px; --radius: 26px; }
 
-  .nav { padding: 22px 24px; }
+  :root { --nav-h: 68px; }
+  .hero { height: 62vh; height: 62svh; min-height: 440px; }   /* shorter hero on phones so the next section peeks in */
+  .nav { padding: 0 calc(var(--gutter) + 24px); }
+  .nav-menu { padding-inline: 24px; }
   .hero-content { padding: 0 24px 28px; }
   .cta-notch { --r: 24px; padding: 16px 16px 0 0; }
-
-  /* static + no z-index (a flex item with z-index would trap the menu below the hero text) */
-  .nav { position: static; z-index: auto; }
-  .nav-toggle { display: block; margin-left: auto; }
-
-  .nav-links {
-    position: absolute;
-    inset: 0;
-    z-index: 5;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 22px;
-    width: auto;
-    padding: 0 28px;
-    border-radius: var(--radius);
-    background: var(--black);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity .25s ease, visibility .25s ease;
-  }
-  .nav-links.open { opacity: 1; visibility: visible; }
-  .nav-links a { font-size: 2rem; font-weight: 600; letter-spacing: -0.03em; opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -213,7 +252,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.5;
-  color: #555;
+  color: var(--muted);
 }
 
 .feature-text {
@@ -223,7 +262,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: -0.015em;
-  color: var(--black);
+  color: var(--charcoal);
 }
 
 @media (max-width: 760px) {
@@ -239,7 +278,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 .why {
   --pad: calc(var(--gutter) + 44px);   /* same left edge as the rest of the page */
   --card-w: min(400px, 27vw);   /* a sliver of the next card peeks in */
-  padding: 20px 0 130px;
+  padding: 110px 0 130px;
+  background: var(--beige);
 }
 
 .why-head {
@@ -256,7 +296,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   margin: 0 0 14px;
   font-size: 0.95rem;
   font-weight: 500;
-  color: #555;
+  color: var(--muted);
 }
 
 .why-title {
@@ -277,7 +317,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   border: 0;
   border-radius: 50%;
   background: var(--cta);
-  color: var(--white);
+  color: var(--charcoal);
   font-size: 1.15rem;
   cursor: pointer;
   transition: background .2s ease, opacity .2s ease;
@@ -314,7 +354,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   /* Replace images/service-N.jpg with your photos. The gradient is a fallback. */
   background:
     var(--img) center / cover no-repeat,
-    linear-gradient(145deg, #3a3a3a, #111);
+    linear-gradient(145deg, #3d3b38, #252525);
 }
 
 .card-title {
@@ -329,7 +369,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   max-width: 30ch;
   font-size: 0.95rem;
   line-height: 1.55;
-  color: #555;
+  color: var(--muted);
 }
 
 /* progress line under the cards */
@@ -337,20 +377,20 @@ ul { list-style: none; margin: 0; padding: 0; }
   position: relative;
   height: 2px;
   margin: 44px var(--pad) 0;
-  background: #e2e2e2;
+  background: rgba(37, 37, 37, .14);
   border-radius: 2px;
 }
 .progress-thumb {
   position: absolute;
   top: -1px;
   height: 4px;
-  background: var(--black);
+  background: var(--gold);
   border-radius: 4px;
   transition: left .15s ease-out;
 }
 
 @media (max-width: 760px) {
-  .why { --pad: calc(var(--gutter) + 24px); --card-w: 78vw; padding-bottom: 90px; }
+  .why { --pad: calc(var(--gutter) + 24px); --card-w: 78vw; padding: 72px 0 90px; }
   .why-head { margin-bottom: 32px; }
   .arrow { width: 42px; height: 42px; }
 }

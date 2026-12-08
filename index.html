@@ -11,19 +11,27 @@
 </head>
 <body>
 
-  <header class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
+  <header class="site-header">
     <nav class="nav" aria-label="Main">
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span><span></span></button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#about">About us</a></li>
-        <li><a href="#catalog">Catalog</a></li>
-        <li><a href="#process">How we work</a></li>
-        <li><a href="#reviews">Reviews</a></li>
-        <li><a href="#contact">Contacts</a></li>
-      </ul>
-    </nav>
+      <a href="#" class="logo" aria-label="HV Developers, home"><b>HV</b> Developers</a>
 
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#about">About us</a></li>
+          <li><a href="#catalog">Catalog</a></li>
+          <li><a href="#process">How we work</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contacts</a></li>
+        </ul>
+        <a href="#contact" class="btn btn--sm nav-cta">Contact us</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-content">
       <p class="hero-sub">Residential and commercial developers</p>
       <h1 class="hero-title">Spaces built to last, designed to be lived in.</h1>
@@ -32,7 +40,7 @@
     <div class="cta-notch">
       <a href="#contact" class="btn">Schedule a free consultation</a>
     </div>
-  </header>
+  </section>
 
   <section class="feature" id="about">
     <p class="feature-tag">Discover new and upcoming projects across Mumbai, backed by professional service and complete paperwork.</p>
@@ -112,7 +120,7 @@
   <script>
     // Mobile menu
     const toggle = document.querySelector('.nav-toggle');
-    const links = document.querySelector('.nav-links');
+    const links = document.getElementById('nav-menu');
     function setMenu(open) {
       links.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open);
