@@ -8,12 +8,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
   <header class="site-header">
     <nav class="nav" aria-label="Main">
-      <a href="#" class="logo" aria-label="HV Developers, home"><b>HV</b> Developers</a>
+      <a href="#" class="logo" aria-label="HV Developers, home">
+        <img src="images/logo.png" alt="" height="40"
+             onerror="this.parentNode.classList.add('no-img'); this.remove()">
+        <span class="logo-text"><b>HV</b> Developers</span>
+      </a>
 
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
 
@@ -32,24 +37,20 @@
 
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-content">
-      <p class="hero-sub">Residential and commercial developers</p>
-      <h1 class="hero-title">Spaces built to last, designed to be lived in.</h1>
-    </div>
   </section>
 
   <section class="feature" id="about">
-    <p class="feature-tag">Discover new and upcoming projects across Mumbai, backed by professional service and complete paperwork.</p>
-    <p class="feature-text">HV Builders &amp; Developers is a Mumbai-based real estate company offering new and upcoming projects and property deals across Mumbai. We’re committed to professional service and complete, clear paperwork at every step.</p>
+    <p class="feature-tag" data-reveal>Discover new and upcoming projects across Mumbai, backed by professional service and complete paperwork.</p>
+    <p class="feature-text" data-reveal style="--d:140ms">HV Builders &amp; Developers is a Mumbai-based real estate company offering new and upcoming projects and property deals across Mumbai. We’re committed to professional service and complete, clear paperwork at every step.</p>
   </section>
 
   <section class="why" id="why-us">
     <div class="why-head">
       <div>
-        <p class="eyebrow">Why us</p>
-        <h2 class="why-title">Services we provide</h2>
+        <p class="eyebrow" data-reveal>Why us</p>
+        <h2 class="why-title" data-reveal style="--d:100ms">Services we provide</h2>
       </div>
-      <div class="arrows">
+      <div class="arrows" data-reveal style="--d:200ms">
         <button class="arrow" id="prev" aria-label="Previous">&larr;</button>
         <button class="arrow" id="next" aria-label="Next">&rarr;</button>
       </div>
@@ -57,52 +58,52 @@
 
     <div class="carousel" id="carousel" tabindex="0" aria-label="Services">
       <div class="track">
-        <article class="card">
+        <article class="card" data-reveal>
           <div class="card-img" style="--img: url('images/service-1.jpg')"></div>
           <h3 class="card-title">Residential projects</h3>
           <p class="card-text">Thoughtfully planned homes across Mumbai for every stage of life.</p>
         </article>
-        <article class="card">
+        <article class="card" data-reveal>
           <div class="card-img" style="--img: url('images/service-2.jpg')"></div>
           <h3 class="card-title">Commercial properties</h3>
           <p class="card-text">Offices and retail spaces in well-connected locations.</p>
         </article>
-        <article class="card">
+        <article class="card" data-reveal>
           <div class="card-img" style="--img: url('images/service-3.jpg')"></div>
           <h3 class="card-title">Property sales and bookings</h3>
           <p class="card-text">A clear, guided process from first enquiry to booking.</p>
         </article>
-        <article class="card">
+        <article class="card" data-reveal>
           <div class="card-img" style="--img: url('images/service-4.jpg')"></div>
           <h3 class="card-title">Upcoming project updates</h3>
           <p class="card-text">Be the first to know about new launches and progress.</p>
         </article>
-        <article class="card">
+        <article class="card" data-reveal>
           <div class="card-img" style="--img: url('images/service-5.jpg')"></div>
           <h3 class="card-title">Site visits</h3>
           <p class="card-text">Walk through projects in person with our team.</p>
         </article>
-        <article class="card">
+        <article class="card" data-reveal>
           <div class="card-img" style="--img: url('images/service-6.jpg')"></div>
           <h3 class="card-title">Documentation support</h3>
           <p class="card-text">Complete, clear paperwork at every step.</p>
         </article>
-        <article class="card">
+        <article class="card" data-reveal>
           <div class="card-img" style="--img: url('images/service-7.jpg')"></div>
           <h3 class="card-title">Home loan assistance</h3>
           <p class="card-text">Guidance on understanding and applying for home finance.</p>
         </article>
-        <article class="card">
+        <article class="card" data-reveal>
           <div class="card-img" style="--img: url('images/service-8.jpg')"></div>
           <h3 class="card-title">Construction and development</h3>
           <p class="card-text">Quality building, from foundation to handover.</p>
         </article>
-        <article class="card">
+        <article class="card" data-reveal>
           <div class="card-img" style="--img: url('images/service-9.jpg')"></div>
           <h3 class="card-title">Redevelopment</h3>
           <p class="card-text">Renewing existing properties with transparent planning.</p>
         </article>
-        <article class="card">
+        <article class="card" data-reveal>
           <div class="card-img" style="--img: url('images/service-10.jpg')"></div>
           <h3 class="card-title">After-sales support</h3>
           <p class="card-text">We stay available even after you receive your keys.</p>
@@ -110,7 +111,72 @@
       </div>
     </div>
 
-    <div class="progress" aria-hidden="true"><span class="progress-thumb" id="thumb"></span></div>
+    <div class="progress" data-reveal aria-hidden="true"><span class="progress-thumb" id="thumb"></span></div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="faq-head">
+      <p class="eyebrow" data-reveal>FAQ</p>
+      <h2 class="faq-title" data-reveal style="--d:100ms">Frequently<br>Asked Questions</h2>
+    </div>
+
+    <div class="faq-list" data-reveal style="--d:200ms">
+      <div class="faq-item is-open">
+        <h3>
+          <button class="faq-q" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">
+            <span>How do I schedule a site visit?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+          <div><p>Get in touch with us through the Contact section and our team will arrange a visit to the project at a time that suits you.</p></div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <h3>
+          <button class="faq-q" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
+            <span>What paperwork will I receive?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+          <div><p>We keep the paperwork complete and clear at every step, and our team walks you through each document before you decide.</p></div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <h3>
+          <button class="faq-q" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
+            <span>Can you help me with a home loan?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+          <div><p>Yes. We offer home loan assistance and can guide you through the process from start to finish.</p></div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <h3>
+          <button class="faq-q" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
+            <span>Which areas do you cover?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+          <div><p>We offer new and upcoming projects and property deals across Mumbai. Browse the catalog to see what is available right now.</p></div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <h3>
+          <button class="faq-q" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
+            <span>Do you support me after I buy?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+          <div><p>Yes. Our after-sales support is there once the deal is done, so you are never left on your own.</p></div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <script>
@@ -121,6 +187,24 @@
       links.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open);
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      syncHeader();
+    }
+
+    // Navbar is transparent while the hero is fully on screen, white as soon as it isn't
+    // (and always white while the mobile menu is open, so the panel and bar look joined).
+    const header = document.querySelector('.site-header');
+    const heroSection = document.querySelector('.hero');
+    let heroFull = true;
+    function syncHeader() {
+      header.classList.toggle('scrolled', !heroFull || links.classList.contains('open'));
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        heroFull = entry.intersectionRatio >= 0.99;
+        syncHeader();
+      }, { threshold: [0, 0.5, 0.99, 1] }).observe(heroSection);
+    } else {
+      header.classList.add('scrolled');
     }
     toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
     links.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
@@ -151,6 +235,45 @@
     car.addEventListener('scroll', updateArrows, { passive: true });
     window.addEventListener('resize', updateArrows);
     updateArrows();
+
+    // Reveal on scroll, in both directions:
+    // - scrolling down: elements rise in from below
+    // - scrolling up: elements drop in from above
+    // An element resets once it is fully off screen, so it animates again next time it comes back.
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    document.querySelectorAll('.card').forEach((c, i) => c.style.setProperty('--d', (i % 4) * 90 + 'ms'));
+    if (!('IntersectionObserver' in window)) {
+      revealEls.forEach(el => el.classList.add('in'));
+    } else {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(({ target, intersectionRatio, boundingClientRect }) => {
+          if (intersectionRatio >= 0.12) {
+            target.classList.add('in');
+          } else if (intersectionRatio === 0) {
+            // left above the screen -> it will come back from above (scrolling up)
+            target.classList.toggle('from-top', boundingClientRect.top < 0);
+            target.classList.remove('in');
+          }
+        });
+      }, { threshold: [0, 0.12], rootMargin: '0px 0px -6% 0px' });
+      revealEls.forEach(el => io.observe(el));
+    }
+
+    // FAQ accordion: one answer open at a time
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const willOpen = !item.classList.contains('is-open');
+        document.querySelectorAll('.faq-item.is-open').forEach(o => {
+          o.classList.remove('is-open');
+          o.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        });
+        if (willOpen) {
+          item.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
   </script>
 </body>
 </html>
