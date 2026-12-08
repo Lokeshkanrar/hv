@@ -216,45 +216,6 @@ html { scroll-padding-top: var(--nav-h); }      /* anchor links don't hide under
   * { transition: none !important; }
 }
 
-/* ---------- Feature section ---------- */
-.feature {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: start;
-  padding: 110px calc(var(--gutter) + 44px) 120px;
-  text-align: left;
-}
-
-.feature-tag {
-  margin: 0;
-  max-width: 32ch;
-  padding-left: clamp(24px, 7vw, 110px);   /* nudges the tagline right within its half */
-  font-size: 0.95rem;
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.feature-text {
-  margin: 0;
-  max-width: 34em;
-  font-size: clamp(1.25rem, 2.1vw, 1.75rem);
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -0.015em;
-  color: var(--charcoal);
-}
-
-@media (max-width: 760px) {
-  .feature {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 72px calc(var(--gutter) + 24px) 80px;
-  }
-  .feature-tag { padding-left: 0; }
-}
-
 /* ---------- Why us: services carousel ---------- */
 .why {
   --pad: calc(var(--gutter) + 44px);   /* same left edge as the rest of the page */
@@ -656,4 +617,32 @@ button.btn:disabled { opacity: .6; cursor: default; }
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .js .hero-bg { animation: none; }
+}
+
+/* ---------- Footer bar ---------- */
+.site-footer {
+  background: var(--charcoal);
+  color: var(--white);
+}
+.footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: 22px calc(var(--gutter) + 44px);
+  font-size: 0.88rem;
+}
+.footer-copy { margin: 0; opacity: .75; }
+.footer-links { display: flex; gap: 28px; }
+.footer-links a { opacity: .85; transition: color .2s ease, opacity .2s ease; }
+.footer-links a:hover,
+.footer-links a:focus-visible { color: var(--gold); opacity: 1; }
+
+@media (max-width: 760px) {
+  .footer-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 22px calc(var(--gutter) + 12px);
+  }
 }

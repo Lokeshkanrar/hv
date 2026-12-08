@@ -24,7 +24,6 @@
 
       <div class="nav-menu" id="nav-menu">
         <ul class="nav-links">
-          <li><a href="#about">About us</a></li>
           <li><a href="#catalog">Catalog</a></li>
           <li><a href="#process">How we work</a></li>
           <li><a href="#reviews">Reviews</a></li>
@@ -37,11 +36,6 @@
 
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
-  </section>
-
-  <section class="feature" id="about">
-    <p class="feature-tag" data-reveal>Discover new and upcoming projects across Mumbai, backed by professional service and complete paperwork.</p>
-    <p class="feature-text" data-reveal style="--d:140ms">HV Builders &amp; Developers is a Mumbai-based real estate company offering new and upcoming projects and property deals across Mumbai. We’re committed to professional service and complete, clear paperwork at every step.</p>
   </section>
 
   <section class="why" id="why-us">
@@ -249,7 +243,18 @@
     </div>
   </section>
 
+  <footer class="site-footer">
+    <div class="footer-bar">
+      <p class="footer-copy">&copy; <span id="year">2026</span> HV Builders &amp; Developers. All rights reserved.</p>
+      <nav class="footer-links" aria-label="Quick links">
+        <a href="terms.html">Terms and policies</a>
+      </nav>
+    </div>
+  </footer>
+
   <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
     // Mobile menu
     const toggle = document.querySelector('.nav-toggle');
     const links = document.getElementById('nav-menu');
